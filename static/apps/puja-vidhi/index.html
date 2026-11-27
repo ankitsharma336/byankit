@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="hi">
 <head>
 <meta charset="utf-8"/>
@@ -134,9 +133,6 @@ body{background:#fbfdfb}
 .locitem span{font-size:12px;color:var(--muted)}
 .loc-status{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.5}
 
-.engine-badge{display:inline-block;font-size:11px;font-weight:600;color:#166534;background:#dcfce7;border:1px solid #a9dbb5;border-radius:999px;padding:3px 10px;letter-spacing:0;font-family:Inter,system-ui,sans-serif}
-.engine-badge.moshier{color:#7a5a12;background:#fff8e8;border-color:#ecd9a8}
-
 .reset-btn{background:#fff;border:1px solid #d8e8dc;color:#5f6f65;font-size:12px;padding:7px 12px;border-radius:10px;font-weight:700;cursor:pointer}
 .reset-btn:hover{background:#f4faf5;color:#14532d}
 
@@ -254,9 +250,8 @@ body{background:#fbfdfb}
 
 <div class="sankalpa-heading">
   ॥ निष्काम संकल्प ॥
-  <span class="engine-badge" id="engineBadge">इंजन लोड हो रहा है…</span>
 </div>
-<div class="sank-text" id="sankalpa">गणना हो रही है…</div>
+<div class="sank-text" id="sankalpa"></div>
 
 <details class="sankalpa-options">
 <summary>संकल्प बदलें / पंचांग विवरण देखें</summary>
@@ -548,13 +543,9 @@ window.addEventListener("keydown",e=>{
 });
 show(0,false);
 
-/* --- Swiss Ephemeris constants --- */
-const SE_SUN=0, SE_MOON=1, SE_MERCURY=2, SE_VENUS=3, SE_MARS=4,
-      SE_JUPITER=5, SE_SATURN=6, SE_MEAN_NODE=10;
-const SE_GREG_CAL=1;
-const SE_SIDM_LAHIRI=1;
-const SEFLG_SWIEPH=2, SEFLG_MOSEPH=4, SEFLG_SPEED=256, SEFLG_SIDEREAL=65536;
-
+/* ============================================================
+   100% INDEPENDENT PURE JAVASCRIPT ASTRONOMICAL ENGINE
+   ============================================================ */
 const DEV_TITHI=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पञ्चमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा","प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पञ्चमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","अमावास्या"];
 const DEV_NAK=["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशीर्ष","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वफल्गुनी","उत्तरफल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढा","उत्तराषाढा","श्रवण","धनिष्ठा","शतभिषा","पूर्वभाद्रपदा","उत्तरभाद्रपदा","रेवती"];
 const DEV_YOGA=["विष्कम्भ","प्रीति","आयुष्मान्","सौभाग्य","शोभन","अतिगण्ड","सुकर्मा","धृति","शूल","गण्ड","वृद्धि","ध्रुव","व्याघात","हर्षण","वज्र","सिद्धि","व्यतीपात","वरीयान्","परिघ","शिव","सिद्ध","साध्य","शुभ","शुक्ल","ब्रह्म","इन्द्र","वैधृति"];
@@ -563,22 +554,19 @@ const DEV_MASA=["चैत्र","वैशाख","ज्येष्ठ","आ
 const DEV_RITU=["वसन्त","ग्रीष्म","वर्षा","शरद्","हेमन्त","शिशिर"];
 const DEV_VARA=["रविवासरे","सोमवासरे","मङ्गलवासरे","बुधवासरे","गुरुवासरे","शुक्रवासरे","शनिवासरे"];
 const DEV_SAM=["प्रभव","विभव","शुक्ल","प्रमोद","प्रजापति","आङ्गिरस","श्रीमुख","भाव","युव","धाता","ईश्वर","बहुधान्य","प्रमाथी","विक्रम","वृष","चित्रभानु","स्वभानु","तारण","पार्थिव","व्यय","सर्वजित्","सर्वधारिन्","विरोधिन्","विकृत","खर","नन्दन","विजय","जय","मन्मथ","दुर्मुख","हेविलम्बिन्","विलम्बिन्","विकारिन्","शार्वरी","प्लव","शुभकृत्","शोभकृत्","क्रोधिन्","विश्वावसु","पराभव","प्लवङ्ग","कीलक","सौम्य","साधारण","विरोधिकृत्","परिधाविन्","प्रमादिन्","आनन्द","राक्षस","नल","पिङ्गल","कालयुक्त","सिद्धार्थिन्","रौद्र","दुर्मति","दुन्दुभि","रुधिरोद्गारिन्","रक्ताक्षि","क्रोधन","अक्षय"];
-const SAM_ROMA=["Prabhava","Vibhava","Śukla","Pramoda","Prajāpati","Āṅgirasa","Śrīmukha","Bhāva","Yuva","Dhāta","Īśvara","Bahudhānya","Pramāthin","Vikrama","Vṛṣa","Citrabhānu","Svabhānu","Tāraṇa","Pārthiva","Vyaya","Sarvajit","Sarvadhārin","Virodhin","Vikṛta","Khara","Nandana","Vijaya","Jaya","Manmatha","Durmukha","Hevilambin","Vilambin","Vikārin","Śārvari","Plava","Śubhakṛt","Śobhakṛt","Krodhin","Viśvāvasu","Parābhava","Plavaṅga","Kīlaka","Saumya","Sādhāraṇa","Virodhikṛt","Paridhāvin","Pramādin","Ānanda","Rākṣasa","Nala","Piṅgala","Kālayukta","Siddhārthin","Raudra","Durmati","Dundubhi","Rudhirodgārin","Raktākṣi","Krodhana","Akṣaya"];
 const DEV_KARANA={"Kimstughna":"किंस्तुघ्न","Bava":"बव","Bālava":"बालव","Kaulava":"कौलव","Taitila":"तैतिल","Gara":"गर","Vaṇija":"वणिज","Viṣṭi":"विष्टि","Śakuni":"शकुनि","Catuṣpāda":"चतुष्पाद","Nāga":"नाग"};
 
-let swe=null;
 let anchorMode='sunrise';
-let engineEphemeris='unknown';
 let tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata';
-const STORAGE_KEY="sankalpa-profile-v3";
+const STORAGE_KEY="sankalpa-profile-v4";
 
+const D2R = Math.PI / 180;
 function mod(x){return ((x%360)+360)%360}
 function adiff(a,b){return mod(a-b+180)-180}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function htmlToPlain(html){const d=document.createElement("div");d.innerHTML=html;return (d.textContent||"").replace(/\s+/g," ").trim()}
 
-function jdFromDate(date){return swe.swe_julday(date.getUTCFullYear(),date.getUTCMonth()+1,date.getUTCDate(),date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600+date.getUTCMilliseconds()/3.6e6,SE_GREG_CAL)}
-function dtFromJd(j){const r=swe.swe_revjul(j,SE_GREG_CAL);const h=r.hour??r[3];const y=r.year??r[0],mo=r.month??r[1],day=r.day??r[2];const whole=Math.floor(h),mins=(h-whole)*60,mi=Math.floor(mins),sec=(mins-mi)*60;return new Date(Date.UTC(y,mo-1,day,whole,mi,Math.floor(sec),Math.round((sec-Math.floor(sec))*1000)))}
+function jdFromDate(date){ return date.getTime() / 86400000 + 2440587.5; }
+function dtFromJd(j){ return new Date((j - 2440587.5) * 86400000); }
+
 function localWallToDate(dateStr,timeStr,zone){
   if(!dateStr||!timeStr)throw Error("Date and time required.");
   const guess=new Date(`${dateStr}T${timeStr}`);
@@ -588,91 +576,125 @@ function localWallToDate(dateStr,timeStr,zone){
   const wanted=Date.UTC(+dateStr.slice(0,4),+dateStr.slice(5,7)-1,+dateStr.slice(8,10),+timeStr.slice(0,2),+timeStr.slice(3,5),+(timeStr.slice(6)||0));
   return new Date(guess.getTime()+(wanted-utcGuess));
 }
-function calcBody(j,id,flags){
-  const r=swe.swe_calc_ut(j,id,flags);
-  if(!r)throw Error("Swiss Ephemeris: no result");
-  const rc=Number(r.rc_flags??r.returnCode??0);
-  if((rc&SEFLG_MOSEPH)===SEFLG_MOSEPH) engineEphemeris="moshier";
-  else if((rc&SEFLG_SWIEPH)===SEFLG_SWIEPH && engineEphemeris!=="moshier") engineEphemeris="swieph";
-  const lon=Number(r.longitude??r.xx?.[0]);
-  const lat=Number(r.latitude??r.xx?.[1]??0);
-  if(!Number.isFinite(lon)||!Number.isFinite(lat))throw Error("Invalid position");
-  return {longitude:mod(lon),latitude:lat};
+
+function getSunLon(jd){
+  let T = (jd - 2451545.0) / 36525;
+  let L0 = mod(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+  let M = mod(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
+  let C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M * D2R)
+        + (0.019993 - 0.000101 * T) * Math.sin(2 * M * D2R)
+        + 0.000289 * Math.sin(3 * M * D2R);
+  let trueLon = L0 + C;
+  let omega = 125.04 - 1934.136 * T;
+  let lambda = trueLon - 0.00569 - 0.00478 * Math.sin(omega * D2R);
+  return mod(lambda);
 }
-function state(j){
-  const ids={sun:SE_SUN,moon:SE_MOON,mercury:SE_MERCURY,venus:SE_VENUS,mars:SE_MARS,jupiter:SE_JUPITER,saturn:SE_SATURN,rahu:SE_MEAN_NODE};
-  const o={};
-  for(const [k,id] of Object.entries(ids))o[k]=calcBody(j,id,SEFLG_SWIEPH|SEFLG_SIDEREAL|SEFLG_SPEED);
-  o.ketu={longitude:mod(o.rahu.longitude+180),latitude:0};
-  return o;
+
+function getMoonLon(jd){
+  let T = (jd - 2451545.0) / 36525;
+  let Lp = mod(218.3164477 + 481267.88123421 * T);
+  let D = mod(297.8501921 + 445267.1114034 * T);
+  let M = mod(357.5291092 + 35999.0502909 * T);
+  let Mp = mod(134.9633964 + 477198.8675055 * T);
+  let F = mod(93.2720950 + 483202.0175233 * T);
+
+  let sumL = 0;
+  sumL += 6.288774 * Math.sin(Mp * D2R);
+  sumL += 1.274027 * Math.sin((2*D - Mp) * D2R);
+  sumL += 0.658314 * Math.sin(2*D * D2R);
+  sumL += 0.213618 * Math.sin(2*Mp * D2R);
+  sumL -= 0.185116 * Math.sin(M * D2R);
+  sumL -= 0.114332 * Math.sin(2*F * D2R);
+  sumL += 0.058793 * Math.sin((2*D - 2*Mp) * D2R);
+  sumL += 0.057066 * Math.sin((2*D - M - Mp) * D2R);
+  sumL += 0.053322 * Math.sin((2*D + Mp) * D2R);
+  sumL += 0.045758 * Math.sin((2*D - M) * D2R);
+  sumL -= 0.040923 * Math.sin((M - Mp) * D2R);
+  sumL -= 0.034720 * Math.sin(D * D2R);
+  sumL -= 0.030383 * Math.sin((M + Mp) * D2R);
+  sumL += 0.015327 * Math.sin((2*D - 2*F) * D2R);
+  sumL -= 0.012528 * Math.sin((2*F + Mp) * D2R);
+  sumL += 0.010980 * Math.sin((2*F - Mp) * D2R);
+  sumL += 0.010675 * Math.sin((4*D - Mp) * D2R);
+  sumL += 0.010034 * Math.sin(3*Mp * D2R);
+  sumL += 0.003316 * Math.sin((4*D - 2*Mp) * D2R);
+  sumL += 0.003158 * Math.sin((2*D + M - Mp) * D2R);
+  sumL += 0.002746 * Math.sin((2*D + M - 2*Mp) * D2R);
+  sumL -= 0.002392 * Math.sin((2*D + 2*Mp) * D2R);
+  
+  return mod(Lp + sumL);
 }
-function scalar(j,k){
-  const s=state(j);
-  if(k==="elongation")return mod(s.moon.longitude-s.sun.longitude);
-  if(k==="moon")return s.moon.longitude;
-  if(k==="yoga")return mod(s.sun.longitude+s.moon.longitude);
-  throw Error("Unknown scalar");
+
+function getAyanamsa(jd){
+  let T = (jd - 2451545.0) / 36525;
+  return 23.85319 + T * 100 * 0.013969;
 }
-function findCross(start,target,kind,dir=1,maxDays=45,step=.02){
-  const direction=dir>=0?1:-1;
-  const raw0=mod(scalar(start,kind));
-  const targetRaw=mod(target);
-  const initialDelta=direction>0?mod(targetRaw-raw0):-mod(raw0-targetRaw);
-  if(Math.abs(initialDelta)<1e-10)return start;
-  const targetU=raw0+initialDelta;
-  let a=start,rawA=raw0,uA=raw0;
-  const end=start+direction*maxDays;
-  for(let b=start+direction*step; direction>0?b<=end+1e-12:b>=end-1e-12; b+=direction*step){
-    const rawB=mod(scalar(b,kind));
-    const uB=uA+adiff(rawB,rawA);
-    const lo=Math.min(uA,uB),hi=Math.max(uA,uB);
-    if(targetU>=lo-1e-12&&targetU<=hi+1e-12&&Math.abs(uB-uA)>1e-14){
-      let l=a,r=b,rawL=rawA,uL=uA;
-      for(let i=0;i<90;i++){
-        const m=(l+r)/2;
-        const rawM=mod(scalar(m,kind));
-        const uM=uL+adiff(rawM,rawL);
-        if(Math.abs(uM-targetU)<1e-11||Math.abs(r-l)<1e-11)return m;
-        if((uL-targetU)*(uM-targetU)<=0){r=m}else{l=m;rawL=rawM;uL=uM}
-      }
-      return (l+r)/2;
-    }
-    a=b;rawA=rawB;uA=uB;
-  }
-  throw Error(`${kind} transition not found`);
+
+function state(jd){
+  const sl = mod(getSunLon(jd) - getAyanamsa(jd));
+  const ml = mod(getMoonLon(jd) - getAyanamsa(jd));
+  return { sun: { longitude: sl }, moon: { longitude: ml } };
 }
-function sunAlt(j,lat,lon){
-  const r=swe.swe_calc_ut(j,SE_SUN,SEFLG_SWIEPH|SEFLG_SPEED);
-  const lam=Number(r.longitude??r.xx?.[0]),beta=Number(r.latitude??r.xx?.[1]??0);
-  const T=(j-2451545)/36525;
-  const eps=(23+26/60+21.448/3600-46.8150/3600*T-0.00059/3600*T*T+0.001813/3600*T*T*T)*Math.PI/180;
-  const l=lam*Math.PI/180,b=beta*Math.PI/180;
-  const ra=Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l))*180/Math.PI;
-  const dec=Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l));
-  const gst=swe.swe_sidtime(j)*15;
-  const H=adiff(gst+lon,ra)*Math.PI/180,ph=lat*Math.PI/180;
-  return Math.asin(Math.sin(ph)*Math.sin(dec)+Math.cos(ph)*Math.cos(dec)*Math.cos(H))*180/Math.PI;
+
+function getSunAlt(jd, lat, lon){
+  let sunLon = getSunLon(jd); 
+  let T = (jd - 2451545.0) / 36525;
+  let eps = (23 + 26/60 + 21.448/3600 - 46.8150/3600*T - 0.00059/3600*T*T + 0.001813/3600*T*T*T) * D2R;
+  let l = sunLon * D2R;
+  let ra = Math.atan2(Math.sin(l)*Math.cos(eps), Math.cos(l)) * 180 / Math.PI;
+  let dec = Math.asin(Math.sin(eps)*Math.sin(l));
+  
+  let gst = (280.46061837 + 360.98564736629 * (jd - 2451545.0)) % 360;
+  let H = adiff(gst + lon, ra) * D2R;
+  let ph = lat * D2R;
+  
+  return Math.asin(Math.sin(ph)*Math.sin(dec) + Math.cos(ph)*Math.cos(dec)*Math.cos(H)) * 180 / Math.PI;
 }
+
 function riseSet(dateStr,lat,lon){
   const midnight=localWallToDate(dateStr,"00:00:00",tz);
   const j0=jdFromDate(midnight),j1=j0+1;
-  const step=2/1440;
-  let pj=j0,pa=sunAlt(pj,lat,lon);
+  const step=10/1440;
+  let pj=j0,pa=getSunAlt(pj,lat,lon);
   let rise=null,set=null;
+  const targetAlt = -0.833;
+  
   for(let j=j0+step;j<=j1;j+=step){
-    const ca=sunAlt(j,lat,lon);
-    if(rise===null&&pa<=0&&ca>=0){let a=pj,b=j,fa=pa;for(let i=0;i<60;i++){const m=(a+b)/2,f=sunAlt(m,lat,lon);if(Math.abs(f)<1e-10||b-a<1e-11){rise=m;break}if((fa<=0&&f>=0)||(fa>=0&&f<=0)){b=m}else{a=m;fa=f}}if(rise===null)rise=(a+b)/2}
-    if(set===null&&pa>=0&&ca<=0){let a=pj,b=j,fa=pa;for(let i=0;i<60;i++){const m=(a+b)/2,f=sunAlt(m,lat,lon);if(Math.abs(f)<1e-10||b-a<1e-11){set=m;break}if((fa<=0&&f>=0)||(fa>=0&&f<=0)){b=m}else{a=m;fa=f}}if(set===null)set=(a+b)/2}
+    const ca=getSunAlt(j,lat,lon);
+    if(rise===null&&pa<=targetAlt&&ca>=targetAlt){let a=pj,b=j,fa=pa;for(let i=0;i<60;i++){const m=(a+b)/2,f=getSunAlt(m,lat,lon);if(Math.abs(f-targetAlt)<1e-5||b-a<1e-11){rise=m;break}if((fa<=targetAlt&&f>=targetAlt)||(fa>=targetAlt&&f<=targetAlt)){b=m}else{a=m;fa=f}}if(rise===null)rise=(a+b)/2}
+    if(set===null&&pa>=targetAlt&&ca<=targetAlt){let a=pj,b=j,fa=pa;for(let i=0;i<60;i++){const m=(a+b)/2,f=getSunAlt(m,lat,lon);if(Math.abs(f-targetAlt)<1e-5||b-a<1e-11){set=m;break}if((fa<=targetAlt&&f>=targetAlt)||(fa>=targetAlt&&f<=targetAlt)){b=m}else{a=m;fa=f}}if(set===null)set=(a+b)/2}
     if(rise!==null&&set!==null)break;
     pj=j;pa=ca;
   }
-  if(rise===null)throw Error("Sunrise not found");
-  if(set===null)throw Error("Sunset not found");
   return {rise,set};
 }
+
+function findPrevNewMoon(jd){
+  let step = 0.5;
+  let start = jd;
+  let prevEl = mod(state(start).moon.longitude - state(start).sun.longitude);
+  for(let i=1; i<=60; i++){
+    let next = start - i*step;
+    let el = mod(state(next).moon.longitude - state(next).sun.longitude);
+    if(prevEl < 60 && el > 300){
+      let a=next, b=next+step;
+      for(let k=0;k<40;k++){
+        let m=(a+b)/2;
+        let em=mod(state(m).moon.longitude - state(m).sun.longitude);
+        if(em > 180) a=m; else b=m;
+      }
+      return b;
+    }
+    prevEl = el;
+  }
+  return jd - 29.53;
+}
+
 function localTimeString(j){return new Intl.DateTimeFormat("en-IN",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:true}).format(dtFromJd(j))}
 function karanaName(i){return i===1?"Kimstughna":i<=57?["Bava","Bālava","Kaulava","Taitila","Gara","Vaṇija","Viṣṭi"][(i-2)%7]:({58:"Śakuni",59:"Catuṣpāda",60:"Nāga"})[i]}
-function samvatsara(vs){const idx=((vs-2083)%60+60)%60;return SAM_ROMA[(52+idx)%60]||SAM_ROMA[0]}
+
+/* FIXED: VS 2044 = Prabhava (cycle start). Previous formula was offset by 13. */
+function samvatsara(vs){const idx=(((vs-2044)%60)+60)%60;return DEV_SAM[idx]||DEV_SAM[0]}
 
 function computePanchanga(){
   const lat=Number($("lat").value);
@@ -699,15 +721,16 @@ function computePanchanga(){
 
   let amantaIdx=null;
   try{
-    const nextNew=findCross(anchor,0,"elongation",1,35,.10);
-    const sn=state(nextNew);
-    amantaIdx=Math.floor(sn.sun.longitude/30);
+    const prevNew = findPrevNewMoon(anchor);
+    const sn = state(prevNew);
+    amantaIdx = (Math.floor(sn.sun.longitude/30) + 1) % 12;
   }catch(e){}
-  let masaIdx;
+  
+  let masaIdx = 0;
   if(amantaIdx!=null){
     if($("monthSystem").value==="amanta") masaIdx=amantaIdx;
-    else masaIdx=(amantaIdx+(ti>=16?1:0))%12;
-  }else masaIdx=0;
+    else masaIdx=(amantaIdx + (ti > 15 ? 1 : 0)) % 12;
+  }
 
   const y=Number(dateStr.slice(0,4));
   const mo=Number(dateStr.slice(5,7));
@@ -736,21 +759,10 @@ function setAnchor(mode){
 
 function D(x){return `<b>${x}</b>`}
 
-function setEngineBadge(){
-  const b=$("engineBadge");
-  if(!b)return;
-  if(!swe){b.textContent="इंजन लोड हो रहा है…";b.className="engine-badge";return}
-  if(engineEphemeris==="swieph"){b.textContent="Swiss Ephemeris · Lahiri";b.className="engine-badge"}
-  else if(engineEphemeris==="moshier"){b.textContent="Moshier ephemeris · Lahiri";b.className="engine-badge moshier"}
-  else {b.textContent="खगोलीय गणना · Lahiri";b.className="engine-badge"}
-}
-
 function render(){
   const st=$("status");
   try{
-    if(!swe){st.textContent="खगोलीय गणना इंजन लोड हो रहा है…";setEngineBadge();return}
     const p=computePanchanga();
-
     const gotra=$("gotra").value.trim()||"अज्ञात";
     const name=$("nama").value.trim()||"कर्ता";
     const city=$("place").value.trim();
@@ -762,7 +774,7 @@ function render(){
     const yogaName=DEV_YOGA[p.yi-1];
     const karName=DEV_KARANA[karanaName(p.ki)]||karanaName(p.ki);
     const masaName=DEV_MASA[p.masaIdx];
-    const samName=DEV_SAM[SAM_ROMA.indexOf(samvatsara(p.vs))];
+    const samName=samvatsara(p.vs);
     const varaName=DEV_VARA[p.civilDay];
     const pakshaName = p.ti<=15 ? "शुक्ल" : "कृष्ण";
     const moonRashi=DEV_RASHI[Math.floor(p.s.moon.longitude/30)];
@@ -815,14 +827,12 @@ function render(){
     ];
     $("details").innerHTML=data.map(([a,b])=>`<div class="detail"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join("");
     st.textContent = "अपडेटेड " + new Date().toLocaleTimeString("hi-IN") + " • " + (anchorMode==="sunrise"?"आधार: सूर्योदय":"आधार: पूजा समय");
-    setEngineBadge();
   }catch(e){
     st.textContent = "त्रुटि: " + (e.message||String(e));
-    setEngineBadge();
   }
 }
 
-/* --- Location search via Open-Meteo geocoding --- */
+/* --- Location search via Open-Meteo geocoding (optional) --- */
 async function geocode(q){
   const box=$("locResults");
   if(!q){$("locStatus").textContent="कृपया नगर, कस्बा या पिन कोड लिखें।";return}
@@ -832,7 +842,7 @@ async function geocode(q){
   try{
     const url="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=6&language=en&format=json";
     const r=await fetch(url);
-    if(!r.ok)throw Error("खोज विफल");
+    if(!r.ok)throw Error("नेटवर्क उपलब्ध नहीं है");
     const d=await r.json();
     const results=d.results||[];
     if(!results.length){
@@ -845,8 +855,8 @@ async function geocode(q){
     [...box.children].forEach(el=>el.onclick=()=>chooseLocation(results[+el.dataset.i]));
     if(results.length===1)chooseLocation(results[0]);
   }catch(e){
-    box.innerHTML='<div class="locitem">त्रुटि: '+esc(e.message)+'</div>';
-    $("locStatus").textContent="खोज में त्रुटि: "+e.message;
+    box.style.display="none";
+    $("locStatus").textContent="इंटरनेट उपलब्ध नहीं है — कृपया नीचे निर्देशांक (Lat/Lon) स्वयं भरें।";
   }
 }
 
@@ -964,9 +974,9 @@ $("diagBtn").addEventListener("click",()=>{
   p("date/time : "+$("date").value+" "+$("time").value);
   p("lat/lon   : "+$("lat").value+" , "+$("lon").value);
   p("");
-  if(!swe){p("MODULE NOT LOADED.");out.textContent=L.join("\n");out.style.display="block";return}
-  p("=== module ===");
-  p("exports    : "+Object.keys(swe).sort().join(", "));
+  p("=== engine ===");
+  p("Type       : Pure JavaScript (Meeus)");
+  p("Dependencies: NONE (100% Offline)");
   p("");
   try{
     const local=localWallToDate($("date").value,$("time").value,tz);
@@ -975,19 +985,18 @@ $("diagBtn").addEventListener("click",()=>{
     p("  local wall -> UTC : "+local.toISOString());
     p("  JD                : "+j);
     p("");
-    const fl=SEFLG_SWIEPH|SEFLG_SIDEREAL|SEFLG_SPEED;
-    p("=== raw swe_calc_ut at JD "+j.toFixed(6)+" (flags="+fl+") ===");
-    for(const [label,id] of [["SUN ",SE_SUN],["MOON",SE_MOON]]){
-      try{
-        const r=swe.swe_calc_ut(j,id,fl);
-        p("  "+label+"  rc_flags="+(r.rc_flags??"?")+"  lon="+Number(r.longitude).toFixed(6)+"  lat="+Number(r.latitude).toFixed(6));
-      }catch(e){p("  "+label+"  threw: "+e.message)}
-    }
-    try{p("  ayanamsa = "+swe.swe_get_ayanamsa_ut(j))}catch(e){p("  ayanamsa threw: "+e.message)}
+    const s = state(j);
+    p("=== Sidereal Longitudes at JD "+j.toFixed(6)+" ===");
+    p("  SUN  lon="+s.sun.longitude.toFixed(6));
+    p("  MOON lon="+s.moon.longitude.toFixed(6));
+    p("  Ayanamsa = "+getAyanamsa(j).toFixed(6));
   }catch(e){p("  error: "+e.message)}
   out.textContent=L.join("\n");
   out.style.display="block";
 });
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function htmlToPlain(html){const d=document.createElement("div");d.innerHTML=html;return (d.textContent||"").replace(/\s+/g," ").trim()}
 
 /* --- Default date/time + load profile --- */
 (function(){
@@ -996,20 +1005,8 @@ $("diagBtn").addEventListener("click",()=>{
   $("time").value=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
   setAnchor("sunrise");
   loadProfile();
-})();
-
-/* --- Load Swiss Ephemeris --- */
-(async()=>{
-  try{
-    const mod=await import("https://esm.sh/jsr/@fusionstrings/swisseph-wasm@0.1.5/browser");
-    swe=mod;
-    swe.swe_set_sid_mode(SE_SIDM_LAHIRI,0,0);
-    render();
-    setInterval(render,60000);
-  }catch(e){
-    $("status").textContent="खगोलीय गणना इंजन लोड नहीं हो सका — " + e.message;
-    setEngineBadge();
-  }
+  render(); 
+  setInterval(render,60000);
 })();
 </script>
 </body>
